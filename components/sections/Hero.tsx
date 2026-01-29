@@ -61,7 +61,7 @@ export function Hero() {
             <div className="overflow-hidden rounded-[var(--radius-xl)] border border-[color:var(--color-border)] bg-white shadow-[var(--shadow-soft)]">
               <div className="relative aspect-[16/10] w-full sm:aspect-[16/9] lg:aspect-[12/10] lg:max-h-[420px]">
                 <Image
-                  src="/images/Doctor.png"
+                  src="/images/shutterstock_352907537.jpg"
                   alt="แพทย์ผู้ดูแล (ภาพตัวอย่างสำหรับหน้าเดโม)"
                   fill
                   priority
