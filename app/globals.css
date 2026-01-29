@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+:root {
+  /* Premium clinic palette (soft white / beige / sage) */
+  --background: #ffffff;
+  --foreground: #0f172a; /* slate-900 */
+
+  --surface: #ffffff;
+  --surface-2: #fbfbf7; /* warm off-white */
+  --beige: #f4efe6;
+  --sage: #2f6f5c;
+  --sage-2: #3c8a72;
+  --mint: #e7f3ee;
+  --border: rgba(15, 23, 42, 0.10);
+
+  --shadow-soft: 0 10px 30px rgba(15, 23, 42, 0.08);
+  --radius-xl: 18px;
+
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--mono);
+
+  /* Expose custom tokens to Tailwind v4 */
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-beige: var(--beige);
+  --color-sage: var(--sage);
+  --color-sage-2: var(--sage-2);
+  --color-mint: var(--mint);
+  --color-border: var(--border);
+  --shadow-soft: var(--shadow-soft);
+  --radius-xl: var(--radius-xl);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--mint) 70%, white 30%);
+}
+
+/* Accessible focus styles */
+:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--sage) 65%, white 35%);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
