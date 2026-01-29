@@ -9,6 +9,7 @@ const plans = [
     price: "เริ่มต้น 4,900.-",
     note: "ขึ้นกับบริเวณและปริมาณที่เหมาะสม",
     items: ["ประเมินก่อนทำโดยแพทย์", "แนะนำการดูแลหลังทำ", "นัดติดตามเมื่อเหมาะสม"],
+    highlight: false,
   },
   {
     name: "เริ่มต้น: Filler Balance",
@@ -22,6 +23,7 @@ const plans = [
     price: "เริ่มต้น 2,900.-",
     note: "ขึ้นกับชนิดเลเซอร์และสภาพผิว",
     items: ["ประเมินผิวและปรับพลังงาน", "แผนการดูแลผิวหลังทำ", "แนะนำจำนวนครั้งแบบสมเหตุสมผล"],
+    highlight: false,
   },
 ] as const;
 
@@ -43,9 +45,20 @@ export function PricingTeaser() {
           {plans.map((p) => (
             <Card
               key={p.name}
-              className={`p-6 sm:p-7 ${p.highlight ? "ring-2 ring-[color:var(--color-sage)]" : ""}`}
+              className={`p-6 sm:p-7 ${
+                p.highlight
+                  ? "relative ring-2 ring-[color:var(--color-sage)] ring-offset-2 ring-offset-[color:var(--color-surface-2)]"
+                  : ""
+              }`}
             >
-              <h3 className="text-base font-semibold">{p.name}</h3>
+              {p.highlight ? (
+                <p className="inline-flex items-center rounded-full bg-[color:var(--color-mint)] px-3 py-1 text-xs font-semibold text-[color:var(--color-sage)] border border-[color:var(--color-border)]">
+                  แนะนำ
+                </p>
+              ) : null}
+              <h3 className={`text-base font-semibold ${p.highlight ? "mt-3" : ""}`}>
+                {p.name}
+              </h3>
               <p className="mt-3 text-3xl font-semibold tracking-tight">
                 {p.price}
               </p>
